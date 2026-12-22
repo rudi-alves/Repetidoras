@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Livro de Repetidoras</title>
+  <meta name="theme-color" content="#09090b" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            radio: {
+              bg: 'var(--bg-main)',
+              panel: 'var(--bg-panel)',
+              card: 'var(--bg-card)',
+              border: 'var(--border-main)',
+              accent: 'var(--accent)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Variáveis CSS para os 7 Temas */
+    :root, [data-theme="black-piano"] {
+      --bg-main: #09090b;
+      --bg-panel: #121215;
+      --bg-card: #18181c;
+      --border-main: #27272f;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --accent-secondary: #22d3ee;
+    }
+    [data-theme="shack-dark"] {
+      --bg-main: #0f172a;
+      --bg-panel: #131c31;
+      --bg-card: #1a2640;
+      --border-main: #2a3a5c;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-secondary: #10b981;
+    }
+    [data-theme="fosforo-verde"] {
+      --bg-main: #030a04;
+      --bg-panel: #071409;
+      --bg-card: #0c1f0f;
+      --border-main: #184a22;
+      --text-main: #dcfce7;
+      --text-muted: #86efac;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.16);
+      --accent-secondary: #4ade80;
+    }
+    [data-theme="ambar-classico"] {
+      --bg-main: #0c0802;
+      --bg-panel: #161005;
+      --bg-card: #1f1607;
+      --border-main: #4a330d;
+      --text-main: #fef3c7;
+      --text-muted: #fcd34d;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-secondary: #fbbf24;
+    }
+    [data-theme="vermelho-noturno"] {
+      --bg-main: #090202;
+      --bg-panel: #140505;
+      --bg-card: #1f0808;
+      --border-main: #4a1414;
+      --text-main: #fee2e2;
+      --text-muted: #fca5a5;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --accent-secondary: #f87171;
+    }
+    [data-theme="ciano-tatico"] {
+      --bg-main: #03111c;
+      --bg-panel: #061b2c;
+      --bg-card: #0a253b;
+      --border-main: #14496e;
+      --text-main: #ecfeff;
+      --text-muted: #67e8f9;
+      --accent: #06b6d4;
+      --accent-soft: rgba(6, 182, 212, 0.16);
+      --accent-secondary: #22d3ee;
+    }
+    [data-theme="claro"] {
+      --bg-main: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --border-main: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-secondary: #0369a1;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ajustes de contraste para o tema Claro */
+    [data-theme="claro"] .text-white { color: #0f172a !important; }
+    [data-theme="claro"] .text-slate-100,
+    [data-theme="claro"] .text-slate-200 { color: #1e293b !important; }
+    [data-theme="claro"] .text-slate-300 { color: #334155 !important; }
+    [data-theme="claro"] .text-slate-400 { color: #475569 !important; }
+    [data-theme="claro"] .text-slate-500 { color: #64748b !important; }
+    [data-theme="claro"] .border-slate-700,
+    [data-theme="claro"] .border-slate-600 { border-color: #cbd5e1 !important; }
+    [data-theme="claro"] .bg-slate-800 { background-color: #e2e8f0 !important; }
+    [data-theme="claro"] .bg-sky-500.text-slate-950 { color: #ffffff !important; }
+
+    /* Animação do banner pulsante de alerta de tempestade */
+    @keyframes stormPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      50% { box-shadow: 0 0 26px 4px rgba(239, 68, 68, 0.35); }
+    }
+    .storm-alert-banner {
+      animation: stormPulse 1.8s infinite;
+    }
+
+    /* Gradiente do S-Meter de Propagação VHF */
+    .smeter-bar {
+      background: linear-gradient(90deg, #38bdf8 0%, #22c55e 40%, #eab308 72%, #ef4444 100%);
+    }
+
+    /* Fallback de Tela Cheia Simulada (quando iframe/navegador bloqueia Fullscreen API) */
+    body.pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow-y: auto;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body class="bg-radio-bg text-slate-100 font-sans min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Banner de Alerta de Tempestade / Desligar Antena -->
+    <div id="stormAlertBanner" class="hidden storm-alert-banner bg-rose-950/95 border-2 border-rose-500 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-300 flex items-center justify-center shrink-0 animate-pulse">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-rose-200 uppercase tracking-wide">
+            ⚡ Alerta de Tempestade — Desligue e Aterre a Antena!
+          </h2>
+          <p id="stormAlertReason" class="text-xs text-rose-300 mt-0.5">
+            Risco elétrico / rajadas de vento severas detectadas. Desconecte os cabos coaxiais do rádio.
+          </p>
+        </div>
+      </div>
+      <button type="button" id="dismissStormAlertBtn" class="self-end sm:self-center text-xs font-semibold px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition whitespace-nowrap">
+        Dispensar Alerta
+      </button>
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header class="bg-radio-panel border border-radio-border rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Logo Personalizável (56x56) e Título -->
+        <div class="flex items-center gap-3.5">
+          <div class="relative group shrink-0">
+            <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+            <button
+              type="button"
+              id="logoUploadBtn"
+              title="Clique para adicionar ou trocar a logo"
+              aria-label="Adicionar ou trocar logo"
+              class="w-14 h-14 rounded-xl flex items-center justify-center overflow-hidden border transition hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-sky-400/50 cursor-pointer"
+              style="background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent);"
+            >
+              <!-- Ícone padrão (exibido quando não há logo salva) -->
+              <svg id="defaultLogoIcon" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/>
+                <path d="M12 14v8"/>
+              </svg>
+              <!-- Imagem da logo personalizada -->
+              <img id="customLogoImg" src="" alt="Logo personalizada" class="hidden w-full h-full object-cover" />
+              <!-- Badge discreto de dica no canto inferior direito -->
+              <span id="logoHintBadge" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-radio-panel border border-radio-border flex items-center justify-center text-[10px] shadow" style="color: var(--accent);" title="Clique para adicionar logo">
+                +
+              </span>
+            </button>
+            <!-- Botão discreto para remover a logo -->
+            <button
+              type="button"
+              id="removeLogoBtn"
+              title="Remover logo personalizada"
+              aria-label="Remover logo personalizada"
+              class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold leading-none items-center justify-center shadow-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition z-10"
+            >
+              ×
+            </button>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Meu Livro de Repetidoras</h1>
+            <p class="text-xs sm:text-sm text-slate-400">Rudinei Alves • PU3RPO</p>
+          </div>
+        </div>
+
+        <!-- Seletor de Temas + Tela Cheia + Operador -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <!-- Seletor de 7 Temas -->
+          <div class="flex items-center gap-2 bg-radio-card border border-radio-border rounded-xl p-2.5">
+            <label for="themeSelector" class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1 whitespace-nowrap">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              Tema:
+            </label>
+            <select id="themeSelector" class="bg-radio-bg border border-slate-600 focus:border-sky-400 rounded-lg px-2.5 py-1.5 text-xs font-medium text-white outline-none cursor-pointer">
+              <option value="black-piano">1. Black Piano</option>
+              <option value="shack-dark">2. Shack Dark</option>
+              <option value="fosforo-verde">3. Fósforo Verde</option>
+              <option value="ambar-classico">4. Âmbar Clássico</option>
+              <option value="vermelho-noturno">5. Vermelho Noturno</option>
+              <option value="ciano-tatico">6. Ciano Tático</option>
+              <option value="claro">7. Claro</option>
+            </select>
+          </div>
+
+          <!-- Botão de Tela Cheia -->
+          <button
+            type="button"
+            id="fullscreenBtn"
+            title="Alternar tela cheia"
+            aria-label="Alternar tela cheia"
+            aria-pressed="false"
+            class="flex items-center justify-center gap-2 bg-radio-card hover:bg-slate-800 border border-radio-border rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition cursor-pointer whitespace-nowrap"
+          >
+            <svg id="fullscreenEnterIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+              <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+            </svg>
+            <svg id="fullscreenExitIcon" xmlns="http://www.w3.org/2000/svg" class="hidden w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+              <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+              <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+              <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+            </svg>
+            <span id="fullscreenLabel">Tela Cheia</span>
+          </button>
+
+          <!-- Campo de Identificação do Operador -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 bg-radio-card border border-radio-border rounded-xl p-2.5">
+            <label for="operatorCallsign" class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              Operador:
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                id="operatorCallsign"
+                maxlength="12"
+                placeholder="EX: PU3RPO"
+                class="w-full sm:w-32 bg-radio-bg border border-slate-600 focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 rounded-lg px-2.5 py-1.5 text-sm font-mono font-bold uppercase text-sky-300 placeholder:text-slate-500 outline-none transition"
+              />
+              <span id="operatorBadge" class="hidden sm:inline-flex items-center px-2 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+                Não identificado
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel Tempo (Open-Meteo) + Propagação VHF 2m -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 pt-2 border-t border-radio-border">
+        <!-- Tempo em Tempo Real -->
+        <div class="lg:col-span-6 bg-radio-card border border-radio-border rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="weatherIcon" class="text-xl leading-none">⛅</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="weatherTemp" class="text-lg font-mono font-bold text-white">--°C</span>
+                  <span id="weatherDesc" class="text-xs text-slate-300 font-medium">Carregando clima...</span>
+                </div>
+                <p id="weatherLocation" class="text-[11px] text-slate-400">Obtendo localização...</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="testStormBtn" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition whitespace-nowrap">
+                Testar Alerta
+              </button>
+              <button type="button" id="refreshWeatherBtn" title="Atualizar clima" class="p-1.5 rounded-lg border border-radio-border bg-radio-bg text-slate-300 hover:text-white transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center bg-radio-bg border border-radio-border rounded-lg p-2">
+            <div>
+              <span class="block text-[9px] uppercase text-slate-500 font-semibold">Umidade</span>
+              <span id="weatherHumidity" class="text-xs font-mono font-bold text-sky-300">--%</span>
+            </div>
+            <div>
+              <span class="block text-[9px] uppercase text-slate-500 font-semibold">Vento</span>
+              <span id="weatherWind" class="text-xs font-mono font-bold text-slate-200">-- km/h</span>
+            </div>
+            <div>
+              <span class="block text-[9px] uppercase text-slate-500 font-semibold">Pressão</span>
+              <span id="weatherPressure" class="text-xs font-mono font-bold text-slate-200">-- hPa</span>
+            </div>
+            <div>
+              <span class="block text-[9px] uppercase text-slate-500 font-semibold">WMO</span>
+              <span id="weatherWmo" class="text-xs font-mono font-bold text-slate-300">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra S-Meter de Propagação VHF 2 Metros (144 - 148 MHz) -->
+        <div class="lg:col-span-6 bg-radio-card border border-radio-border rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Propagação VHF 2m (144–148 MHz)
+              </h2>
+              <p id="tropoTip" class="text-[11px] text-slate-400 mt-0.5">Estimativa troposférica local via Open-Meteo.</p>
+            </div>
+            <span id="tropoBadge" class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30">
+              Calculando...
+            </span>
+          </div>
+
+          <!-- Barra S-Meter Horizontal -->
+          <div class="space-y-1.5">
+            <div class="w-full h-3.5 bg-radio-bg border border-radio-border rounded-full overflow-hidden p-0.5">
+              <div id="tropoMeterBar" class="smeter-bar h-full rounded-full transition-all duration-700" style="width: 35%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[9px] font-mono text-slate-500 px-0.5">
+              <span>S1</span>
+              <span>S3</span>
+              <span>S5</span>
+              <span>S7</span>
+              <span>S9</span>
+              <span class="text-amber-400">+20</span>
+              <span class="text-rose-400">+40</span>
+            </div>
+          </div>
+
+          <!-- Nota & Links Rápidos -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+            <span>Baseado em pressão, umidade e vento locais.</span>
+            <div class="flex items-center gap-2">
+              <a href="https://www.dxmaps.com/spots/mapg.php?Lan=E&Frec=144" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition" style="color: var(--accent);">DXMaps 144 MHz</a>
+              <span class="text-slate-600">•</span>
+              <a href="https://www.dxinfocentre.com/tropo_sam.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition" style="color: var(--accent);">Hepburn Tropo SA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cards de Resumo (KPIs) -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-radio-panel border border-radio-border rounded-2xl p-4 flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-medium text-slate-400 block">Total</span>
+          <span id="statTotal" class="text-2xl font-mono font-bold text-white">0</span>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </span>
+      </div>
+      <div class="bg-radio-panel border border-emerald-500/25 rounded-2xl p-4 flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-medium text-emerald-400 block">Ativas</span>
+          <span id="statActive" class="text-2xl font-mono font-bold text-emerald-400">0</span>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+      </div>
+      <div class="bg-radio-panel border border-rose-500/25 rounded-2xl p-4 flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-medium text-rose-400 block">Inativas</span>
+          <span id="statInactive" class="text-2xl font-mono font-bold text-rose-400">0</span>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </span>
+      </div>
+      <div class="bg-radio-panel border border-amber-500/25 rounded-2xl p-4 flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-medium text-amber-400 block">Outras</span>
+          <span id="statOther" class="text-2xl font-mono font-bold text-amber-400">0</span>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+
+      <!-- Coluna Principal (2/3) -->
+      <div class="xl:col-span-2 space-y-6">
+
+        <!-- Cadastro Rápido (recolhível) -->
+        <section class="bg-radio-panel border border-radio-border rounded-2xl shadow-lg overflow-hidden">
+          <button
+            type="button"
+            id="toggleFormBtn"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-radio-card/50 transition"
+          >
+            <span class="text-base font-semibold text-white flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 12h8"/>
+                <path d="M12 8v8"/>
+              </svg>
+              Cadastrar Nova Repetidora / Estação
+            </span>
+            <span id="toggleFormLabel" class="text-xs font-medium text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-lg">Mostrar</span>
+          </button>
+
+          <form id="repeaterForm" class="hidden px-5 pb-5 pt-2 border-t border-radio-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Tipo</label>
+              <select id="repType" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                <option value="Repetidora">Repetidora</option>
+                <option value="Beacon">Beacon</option>
+                <option value="APRS">APRS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">País</label>
+              <input type="text" id="repCountry" value="BR" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm uppercase font-mono text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">UF / Estado</label>
+              <input type="text" id="repUf" placeholder="Ex: RS" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm uppercase font-mono text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Cidade *</label>
+              <input type="text" id="repCity" required placeholder="Ex: Bento Gonçalves, RS" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Frequência *</label>
+              <input type="text" id="repFreq" required placeholder="Ex: 146.990" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-mono text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Duplex / Offset</label>
+              <input type="text" id="repDuplex" placeholder="Ex: (-) ou (+)" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-mono text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Subtom</label>
+              <input type="text" id="repTone" placeholder="Ex: 123.0" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-mono text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Indicativo</label>
+              <input type="text" id="repCallsign" placeholder="Ex: PY3RBG" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-mono uppercase text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Grid Locator</label>
+              <input type="text" id="repGrid" placeholder="Ex: GG40fu" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-mono uppercase text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Status Inicial</label>
+              <select id="repStatus" class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                <option value="ativa">Ativa</option>
+                <option value="inativa">Inativa</option>
+                <option value="outra">Outra / Não verificada</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1">Observação</label>
+              <input type="text" id="repObs" placeholder="Detalhes, potência, mantenedor..." class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-1">
+              <button type="submit" class="bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 font-semibold text-sm rounded-xl px-5 py-2.5 transition flex items-center gap-2 shadow-md shadow-sky-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                Salvar Repetidora
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Barra de Filtros e Lista -->
+        <section class="bg-radio-panel border border-radio-border rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-base font-semibold text-white flex items-center gap-2">
+              <span>Estações e Repetidoras</span>
+              <span id="filteredCountBadge" class="text-xs font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded-full">0</span>
+            </h2>
+            <button
+              type="button"
+              id="restoreSheetBtn"
+              class="text-xs font-medium text-slate-300 hover:text-sky-300 bg-radio-card hover:bg-slate-800 border border-radio-border px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 self-start sm:self-auto"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Restaurar Lista Padrão
+            </button>
+          </div>
+
+          <!-- Controles de Filtro -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <!-- Busca -->
+            <div class="relative md:col-span-5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar cidade, freq, indicativo, grid..."
+                class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder:text-slate-500 outline-none transition"
+              />
+            </div>
+
+            <!-- Filtro Estado (UF) -->
+            <div class="md:col-span-3">
+              <select
+                id="stateFilter"
+                class="w-full bg-radio-bg border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-sm text-white outline-none transition"
+              >
+                <option value="todos">Todos os Estados</option>
+                <option value="SP">SP - São Paulo</option>
+                <option value="RS">RS - Rio Grande do Sul</option>
+                <option value="MG">MG - Minas Gerais</option>
+                <option value="SC">SC - Santa Catarina</option>
+                <option value="PR">PR - Paraná</option>
+                <option value="RJ">RJ - Rio de Janeiro</option>
+                <option value="MS">MS - Mato Grosso do Sul</option>
+                <option value="INT">Internacionais</option>
+              </select>
+            </div>
+
+            <!-- Filtro Situação -->
+            <div class="md:col-span-4 inline-flex bg-radio-bg p-1 rounded-xl border border-slate-700 justify-between">
+              <button type="button" data-filter="todas" class="filter-btn flex-1 px-2 py-1.5 text-xs font-semibold rounded-lg transition bg-sky-500 text-slate-950">Todas</button>
+              <button type="button" data-filter="ativa" class="filter-btn flex-1 px-2 py-1.5 text-xs font-semibold rounded-lg transition text-slate-300 hover:text-white">Ativas</button>
+              <button type="button" data-filter="inativa" class="filter-btn flex-1 px-2 py-1.5 text-xs font-semibold rounded-lg transition text-slate-300 hover:text-white">Inativas</button>
+              <button type="button" data-filter="outra" class="filter-btn flex-1 px-2 py-1.5 text-xs font-semibold rounded-lg transition text-slate-300 hover:text-white">Outras</button>
+            </div>
+          </div>
+
+          <!-- Lista em Cartões -->
+          <div id="repeatersList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1"></div>
+
+          <!-- Estado Vazio -->
+          <div id="emptyState" class="hidden text-center py-10 border border-dashed border-slate-700 rounded-xl">
+            <p class="text-slate-400 text-sm">Nenhuma estação encontrada com os filtros atuais.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Coluna Lateral: Histórico de Alterações (Log) -->
+      <aside class="bg-radio-panel border border-radio-border rounded-2xl p-5 shadow-lg flex flex-col max-h-[820px] xl:sticky xl:top-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-radio-border">
+          <h2 class="text-base font-semibold text-white flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+            Histórico (Log)
+          </h2>
+          <button type="button" id="clearLogsBtn" class="text-xs text-slate-400 hover:text-rose-400 transition px-2 py-1 rounded-lg hover:bg-rose-500/10">
+            Limpar
+          </button>
+        </div>
+
+        <div id="logList" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
+        <div id="emptyLogState" class="hidden text-center py-8 text-sm text-slate-500">
+          Nenhuma alteração registrada ainda.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal de Confirmação Customizado -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-radio-panel border border-radio-border rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-white" id="confirmTitle">Confirmar ação</h3>
+          <p class="text-xs text-slate-400 mt-0.5" id="confirmMessage">Tem certeza?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" id="confirmCancelBtn" class="px-4 py-2 text-sm font-medium text-slate-300 bg-radio-card hover:bg-slate-700 rounded-xl transition">Cancelar</button>
+        <button type="button" id="confirmOkBtn" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-xl transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      REPEATERS: 'meu_livro_repetidoras_v3',
+      LOGS: 'meu_livro_repetidoras_logs_v3',
+      OPERATOR: 'meu_livro_repetidoras_operador_v1',
+      THEME: 'meu_livro_repetidoras_tema_v1',
+      LOGO: 'meu_livro_repetidoras_logo'
+    };
+
+    // --- 1. Logo Personalizável (56x56) ---
+    const logoFileInput = document.getElementById('logoFileInput');
+    const logoUploadBtn = document.getElementById('logoUploadBtn');
+    const defaultLogoIcon = document.getElementById('defaultLogoIcon');
+    const customLogoImg = document.getElementById('customLogoImg');
+    const logoHintBadge = document.getElementById('logoHintBadge');
+    const removeLogoBtn = document.getElementById('removeLogoBtn');
+
+    function renderLogo(dataUrl) {
+      if (dataUrl) {
+        customLogoImg.src = dataUrl;
+        customLogoImg.classList.remove('hidden');
+        defaultLogoIcon.classList.add('hidden');
+        logoHintBadge.classList.add('hidden');
+        removeLogoBtn.classList.remove('hidden');
+        removeLogoBtn.classList.add('flex');
+      } else {
+        customLogoImg.src = '';
+        customLogoImg.classList.add('hidden');
+        defaultLogoIcon.classList.remove('hidden');
+        logoHintBadge.classList.remove('hidden');
+        removeLogoBtn.classList.add('hidden');
+        removeLogoBtn.classList.remove('flex');
+      }
+    }
+
+    try {
+      const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
+      if (savedLogo) renderLogo(savedLogo);
+    } catch (e) {}
+
+    logoUploadBtn.addEventListener('click', () => logoFileInput.click());
+
+    logoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Selecione um arquivo de imagem válido.', 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        try {
+          localStorage.setItem(STORAGE_KEYS.LOGO, result);
+          renderLogo(result);
+          showToast('Logo personalizada salva!', 'success');
+        } catch (err) {
+          showToast('Imagem muito grande para o localStorage. Use uma menor.', 'warning');
+        }
+      };
+      reader.readAsDataURL(file);
+      logoFileInput.value = '';
+    });
+
+    removeLogoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      try { localStorage.removeItem(STORAGE_KEYS.LOGO); } catch (err) {}
+      renderLogo('');
+      showToast('Logo removida. Ícone padrão restaurado.', 'info');
+    });
+
+    // --- 2. Seletor de 7 Temas ---
+    const themeSelector = document.getElementById('themeSelector');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeSelector) themeSelector.value = theme;
+      try { localStorage.setItem(STORAGE_KEYS.THEME, theme); } catch (e) {}
+    }
+    applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || 'black-piano');
+    themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
+
+    // --- 2b. Tela Cheia (Fullscreen API + Fallback Simulado) ---
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fullscreenEnterIcon = document.getElementById('fullscreenEnterIcon');
+    const fullscreenExitIcon = document.getElementById('fullscreenExitIcon');
+    const fullscreenLabel = document.getElementById('fullscreenLabel');
+    let isSimulatedFullscreen = false;
+
+    function isFullscreenActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement || isSimulatedFullscreen);
+    }
+
+    function syncFullscreenUI() {
+      const active = isFullscreenActive();
+      fullscreenBtn.setAttribute('aria-pressed', String(active));
+      fullscreenLabel.textContent = active ? 'Sair da Tela Cheia' : 'Tela Cheia';
+      fullscreenBtn.title = active ? 'Sair da tela cheia' : 'Entrar em tela cheia';
+      fullscreenEnterIcon.classList.toggle('hidden', active);
+      fullscreenExitIcon.classList.toggle('hidden', !active);
+    }
+
+    function setSimulatedFullscreen(enable) {
+      isSimulatedFullscreen = enable;
+      document.body.classList.toggle('pseudo-fullscreen', enable);
+      syncFullscreenUI();
+    }
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+          setSimulatedFullscreen(false);
+          return;
+        }
+
+        if (isSimulatedFullscreen) {
+          setSimulatedFullscreen(false);
+          showToast('Saiu do modo tela cheia.', 'info');
+          return;
+        }
+
+        const target = document.documentElement;
+        if (target.requestFullscreen) {
+          await target.requestFullscreen();
+        } else if (target.webkitRequestFullscreen) {
+          target.webkitRequestFullscreen();
+        } else {
+          setSimulatedFullscreen(true);
+          showToast('Tela cheia simulada ativada.', 'info');
+        }
+      } catch (err) {
+        // Fallback gracioso caso o navegador ou iframe bloqueie Fullscreen API
+        const nextState = !isSimulatedFullscreen;
+        setSimulatedFullscreen(nextState);
+        showToast(
+          nextState
+            ? 'Tela cheia simulada ativada (API bloqueada neste contexto).'
+            : 'Saiu da tela cheia simulada.',
+          'info'
+        );
+      }
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        isSimulatedFullscreen = false;
+        document.body.classList.remove('pseudo-fullscreen');
+      }
+      syncFullscreenUI();
+    });
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+    syncFullscreenUI();
+
+    // --- 3 & 4. Alerta de Tempestade + Open-Meteo ---
+    const stormAlertBanner = document.getElementById('stormAlertBanner');
+    const stormAlertReason = document.getElementById('stormAlertReason');
+    const dismissStormAlertBtn = document.getElementById('dismissStormAlertBtn');
+    const testStormBtn = document.getElementById('testStormBtn');
+
+    function showStormAlert(reason) {
+      stormAlertReason.textContent = reason;
+      stormAlertBanner.classList.remove('hidden');
+    }
+    dismissStormAlertBtn.addEventListener('click', () => stormAlertBanner.classList.add('hidden'));
+    testStormBtn.addEventListener('click', () => {
+      showStormAlert('Teste manual ativado — Simulação de trovoada (WMO 95) / rajadas severas.');
+      showToast('Alerta de tempestade simulado!', 'warning');
+    });
+
+    const WMO_MAP = {
+      0: ['Céu limpo', '☀️'],
+      1: ['Predominantemente limpo', '🌤️'],
+      2: ['Parcialmente nublado', '⛅'],
+      3: ['Encoberto', '☁️'],
+      45: ['Neblina / Nevoeiro', '🌫️'],
+      48: ['Nevoeiro com geada', '🌫️'],
+      51: ['Garoa leve', '🌦️'],
+      53: ['Garoa moderada', '🌦️'],
+      55: ['Garoa densa', '🌧️'],
+      61: ['Chuva leve', '🌦️'],
+      63: ['Chuva moderada', '🌧️'],
+      65: ['Chuva forte', '🌧️'],
+      80: ['Pancadas leves', '🌦️'],
+      81: ['Pancadas moderadas', '🌧️'],
+      82: ['Pancadas violentas', '⛈️'],
+      95: ['Trovoada', '⛈️'],
+      96: ['Trovoada com granizo leve', '⛈️'],
+      99: ['Trovoada com granizo forte', '⛈️']
+    };
+
+    // --- 5. Barra S-Meter de Propagação VHF 2m ---
+    function updateTropoMeter(pressure, humidity, windKmh) {
+      let score = 25;
+      if (pressure >= 1022) score += 30;
+      else if (pressure >= 1017) score += 18;
+      else if (pressure >= 1013) score += 8;
+
+      if (humidity >= 80) score += 25;
+      else if (humidity >= 65) score += 15;
+      else if (humidity >= 50) score += 6;
+
+      if (windKmh <= 10) score += 20;
+      else if (windKmh <= 20) score += 10;
+      else if (windKmh >= 35) score -= 12;
+
+      score = Math.max(10, Math.min(100, score));
+
+      const bar = document.getElementById('tropoMeterBar');
+      const badge = document.getElementById('tropoBadge');
+      const tip = document.getElementById('tropoTip');
+
+      bar.style.width = `${score}%`;
+
+      if (score >= 78) {
+        badge.textContent = 'Duto Tropo / Abertura';
+        badge.className = 'shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+        tip.textContent = 'Alta pressão e ar estável/úmido favorecem contatos de longa distância em 144–148 MHz.';
+      } else if (score >= 52) {
+        badge.textContent = 'Propagação Elevada';
+        badge.className = 'shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/40';
+        tip.textContent = 'Boa condição para abrir repetidoras distantes e testes em simplex VHF.';
+      } else {
+        badge.textContent = 'Troposférica Local';
+        badge.className = 'shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30';
+        tip.textContent = 'Condição normal de alcance óptico/local na banda dos 2 metros.';
+      }
+    }
+
+    async function fetchWeatherForCoords(lat, lon, fallbackLabel) {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,surface_pressure,wind_speed_10m,wind_gusts_10m&timezone=auto`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Falha na API Open-Meteo');
+        const data = await res.json();
+        const cur = data.current;
+
+        const wmo = cur.weather_code;
+        const [desc, icon] = WMO_MAP[wmo] || ['Condição variável', '⛅'];
+        const temp = Math.round(cur.temperature_2m);
+        const hum = Math.round(cur.relative_humidity_2m);
+        const wind = Math.round(cur.wind_speed_10m);
+        const gusts = Math.round(cur.wind_gusts_10m || wind);
+        const pressure = Math.round(cur.surface_pressure);
+
+        document.getElementById('weatherIcon').textContent = icon;
+        document.getElementById('weatherTemp').textContent = `${temp}°C`;
+        document.getElementById('weatherDesc').textContent = desc;
+        document.getElementById('weatherHumidity').textContent = `${hum}%`;
+        document.getElementById('weatherWind').textContent = `${wind} km/h`;
+        document.getElementById('weatherPressure').textContent = `${pressure} hPa`;
+        document.getElementById('weatherWmo').textContent = String(wmo);
+        document.getElementById('weatherLocation').textContent = fallbackLabel;
+
+        try {
+          const geoRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
+          if (geoRes.ok) {
+            const geo = await geoRes.json();
+            const city = geo.city || geo.locality || '';
+            const state = geo.principalSubdivision || '';
+            if (city || state) {
+              document.getElementById('weatherLocation').textContent = [city, state].filter(Boolean).join(' - ');
+            }
+          }
+        } catch (e) {}
+
+        if ([95, 96, 99].includes(wmo)) {
+          showStormAlert(`Trovoada detectada (WMO ${wmo}: ${desc}).`);
+        } else if ([65, 82].includes(wmo)) {
+          showStormAlert(`Chuva severa detectada (WMO ${wmo}: ${desc}).`);
+        } else if (gusts >= 50 || wind >= 50) {
+          showStormAlert(`Rajadas de vento fortes detectadas (${Math.max(gusts, wind)} km/h).`);
+        }
+
+        updateTropoMeter(pressure, hum, wind);
+      } catch (err) {
+        document.getElementById('weatherDesc').textContent = 'Clima indisponível';
+        document.getElementById('weatherLocation').textContent = fallbackLabel;
+      }
+    }
+
+    function loadWeather() {
+      const defaultLat = -29.1711;
+      const defaultLon = -51.5189;
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => fetchWeatherForCoords(pos.coords.latitude, pos.coords.longitude, 'Localização atual'),
+          () => fetchWeatherForCoords(defaultLat, defaultLon, 'Bento Gonçalves - RS (padrão)'),
+          { timeout: 6000 }
+        );
+      } else {
+        fetchWeatherForCoords(defaultLat, defaultLon, 'Bento Gonçalves - RS (padrão)');
+      }
+    }
+
+    document.getElementById('refreshWeatherBtn').addEventListener('click', () => {
+      loadWeather();
+      showToast('Atualizando clima e propagação...', 'info');
+    });
+
+    // --- 8. Repetidoras Pré-Carregadas (Serra Gaúcha, RS, SC, PR, MG, RJ e Int.) ---
+    const DEFAULT_REPEATERS = [{"id": "xlsx-1", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "?", "grid": "", "frequency": "145.370", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-2", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "?", "grid": "", "frequency": "438.650", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-3", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Andradas, MG", "grid": "", "frequency": "145.530", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-4", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Andradas, MG", "grid": "", "frequency": "146.830", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-5", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Andradas, MG", "grid": "", "frequency": "439.200", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-6", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Barbacena, MG", "grid": "", "frequency": "147.200", "duplex": "(+)", "tone": "88.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-7", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Belo Horizonte, MG", "grid": "", "frequency": "145.210", "duplex": "(-)", "tone": "114.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-8", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Belo Horizonte, MG", "grid": "", "frequency": "146.950", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-9", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Brasópolis, MG", "grid": "", "frequency": "146.690", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-10", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Bueno Brandão, MG", "grid": "GG67TN", "frequency": "146.750", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-11", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Caratinga, MG", "grid": "", "frequency": "147.330", "duplex": "(+)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-12", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Carmo do Rio Claro, MG", "grid": "", "frequency": "147.270", "duplex": "(+)", "tone": "91.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-13", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Claraval, MG", "grid": "", "frequency": "145.330", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-14", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Divinopolis, MG", "grid": "", "frequency": "146.750", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-15", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Extrema, MG", "grid": "", "frequency": "146.790", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-16", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Formiga, MG", "grid": "", "frequency": "145.450", "duplex": "(-)", "tone": "118.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-17", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Itajubá, MG", "grid": "", "frequency": "146.710", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-18", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Iturama, MG", "grid": "", "frequency": "145.430", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-19", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Jacutinga, MG", "grid": "", "frequency": "145.290", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-20", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Jacutinga, MG", "grid": "", "frequency": "145.410", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-21", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Juiz de Fora, MG", "grid": "", "frequency": "147.000", "duplex": "(+)", "tone": "114.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-22", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Lavras, MG", "grid": "", "frequency": "146.670", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-23", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Mateus Leme, MG", "grid": "", "frequency": "145.410", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-24", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Monte Sião, MG", "grid": "", "frequency": "145.200", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-25", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Paraisopolis, MG", "grid": "", "frequency": "146.650", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-26", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Pedra de São Domingo, MG", "grid": "GG67XI", "frequency": "147.210", "duplex": "(+)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-27", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Poços de Caldas, MG", "grid": "", "frequency": "146.610", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-28", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Poços de Caldas, MG", "grid": "", "frequency": "147.180", "duplex": "(+)", "tone": "91.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-29", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "São Gonçalo do Sapucai, MG", "grid": "", "frequency": "145.430", "duplex": "(-)", "tone": "167.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-30", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Sul de Minas, MG", "grid": "", "frequency": "147.240", "duplex": "(+)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-31", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Uberlandia, MG", "grid": "", "frequency": "147.000", "duplex": "(+)", "tone": "67.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-32", "type": "Repetidora", "country": "BR", "uf": "MG", "city": "Uberlândia, MG", "grid": "", "frequency": "145.350", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-33", "type": "Repetidora", "country": "BR", "uf": "MS", "city": "Dourados, MS", "grid": "", "frequency": "147.180", "duplex": "(+)", "tone": "167.9", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-34", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Cianorte, PR", "grid": "", "frequency": "145.210", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-35", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Colombo, PR", "grid": "", "frequency": "146.670", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "15/03/2021", "obs": "PY2AD - Testada Grid GG66RL"}, {"id": "xlsx-36", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Curitiba, PR", "grid": "", "frequency": "146.770", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-37", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Curitiba, PR", "grid": "", "frequency": "147.210", "duplex": "(+)", "tone": "110.9", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG66RL"}, {"id": "xlsx-38", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Curitiba, PR", "grid": "", "frequency": "439.700", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-39", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Guarapuava, PR", "grid": "", "frequency": "146.810", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-40", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Morretes, PR", "grid": "", "frequency": "145.250", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-41", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Morro do Avião, PR", "grid": "GG56CR", "frequency": "145.430", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-42", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Morro dos Perdidos, PR", "grid": "", "frequency": "146.630", "duplex": "(-)", "tone": "110.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-43", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Ponta Grossa, PR", "grid": "", "frequency": "146.860", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-44", "type": "Repetidora", "country": "BR", "uf": "PR", "city": "Tunas, PR", "grid": "", "frequency": "147.060", "duplex": "(+)", "tone": "110.9", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD - Testada PU2RUD Grid GG65BG"}, {"id": "xlsx-45", "type": "Repetidora", "country": "BR", "uf": "RJ", "city": "Itatiaia, RJ", "grid": "", "frequency": "147.300", "duplex": "(+)", "tone": "192.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-46", "type": "Repetidora", "country": "BR", "uf": "RJ", "city": "Nova Friburgo, RJ", "grid": "", "frequency": "145.330", "duplex": "(-)", "tone": "-", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-47", "type": "Repetidora", "country": "BR", "uf": "RJ", "city": "Paraty, RJ", "grid": "", "frequency": "145.230", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-48", "type": "Beacon", "country": "BR", "uf": "RJ", "city": "Rio de Janeiro, RJ", "grid": "GG98LC", "frequency": "50.038", "duplex": "", "tone": "", "callsign": "PY1ESP/B", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": "Polarização Horizontal"}, {"id": "xlsx-49", "type": "Beacon", "country": "BR", "uf": "RJ", "city": "Rio de Janeiro, RJ", "grid": "GG98LC", "frequency": "144.290", "duplex": "", "tone": "", "callsign": "PY1ESP/B", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": "2xHalo Polarização Horizontal 15W"}, {"id": "xlsx-50", "type": "Repetidora", "country": "EUA", "uf": "", "city": "California, EUA", "grid": "", "frequency": "29.620", "duplex": "(-)", "tone": "127.3", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-51", "type": "Repetidora", "country": "EUA", "uf": "", "city": "Flórida, EUA", "grid": "", "frequency": "29.640", "duplex": "(-)", "tone": "103.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-52", "type": "Repetidora", "country": "EUA", "uf": "", "city": "New York, EUA", "grid": "", "frequency": "29.660", "duplex": "(-)", "tone": "94.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-53", "type": "Repetidora", "country": "EUA", "uf": "", "city": "Boston, EUA", "grid": "", "frequency": "29.680", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-54", "type": "Beacon", "country": "TT", "uf": "", "city": "Santa Margarita, St Augustine", "grid": "FK90ij", "frequency": "50.014", "duplex": "", "tone": "", "callsign": "9Y4AT/B", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-55", "type": "Beacon", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "GF15WC", "frequency": "50.083", "duplex": "", "tone": "", "callsign": "CX8AXX", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-56", "type": "Beacon", "country": "AR", "uf": "", "city": "Argentina", "grid": "", "frequency": "144.052", "duplex": "", "tone": "", "callsign": "LU8DQ/B", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-57", "type": "Beacon", "country": "AR", "uf": "", "city": "Argentina", "grid": "", "frequency": "144.056", "duplex": "", "tone": "", "callsign": "LU4AA/B", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-58", "type": "Beacon", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "GF15TF", "frequency": "144.276", "duplex": "", "tone": "", "callsign": "CX2EXX", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-59", "type": "APRS", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "", "frequency": "144.930", "duplex": "", "tone": "", "callsign": "CX1AA-1", "status": "outra", "updatedBy": "XLSX", "updatedAt": "15/02/2022", "obs": "Sede (igate)"}, {"id": "xlsx-61", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Antônio Prado, RS", "grid": "", "frequency": "147.240", "duplex": "(+)", "tone": "", "callsign": "", "status": "inativa", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": "Informado antes como 146.710 (-) Sub 123"}, {"id": "xlsx-62", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Bento Gonçalves, RS", "grid": "", "frequency": "146.990", "duplex": "(-)", "tone": "123", "callsign": "PY3GEC", "status": "ativa", "updatedBy": "PY3RI", "updatedAt": "22/03/2026", "obs": "Informada por PU3STP - Faccin"}, {"id": "xlsx-63", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caçapava do Sul", "grid": "GF39gl", "frequency": "147.120", "duplex": "(+)", "tone": "-", "callsign": "PY3ARC", "status": "ativa", "updatedBy": "PY3TK", "updatedAt": "30/07/2024", "obs": "Informada por PY3TK"}, {"id": "xlsx-64", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Camaquã, RS", "grid": "", "frequency": "145.105", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": ""}, {"id": "xlsx-65", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Camaquã, RS", "grid": "", "frequency": "146.730", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PU3RZR", "updatedAt": "06/02/2025", "obs": "Sugestão PY3DCC, atualização informada PU3RZR"}, {"id": "xlsx-66", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Camaquã, RS", "grid": "", "frequency": "439.030", "duplex": "(-)5000", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "PU3RZR", "updatedAt": "06/02/2025", "obs": "Informada por PU3RZR"}, {"id": "xlsx-67", "type": "Repetidora", "country": "BR", "uf": "", "city": "Sem cidade", "grid": "", "frequency": "", "duplex": "", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-68", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Canguçú, RS", "grid": "", "frequency": "145.470", "duplex": "(-)", "tone": "100", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": "Atualizada pelo mantenedor PY3CSA"}, {"id": "xlsx-69", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Canoas, RS", "grid": "", "frequency": "146.870", "duplex": "(-)", "tone": "", "callsign": "PY3EC", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "30/07/2024", "obs": "Informada por PU3MSA"}, {"id": "xlsx-70", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "GG40ju", "frequency": "145.030", "duplex": "simplex", "tone": "", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "07/02/2022", "obs": "Echolink Rede Pampa, informado por PU3LSA"}, {"id": "xlsx-71", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "", "frequency": "146.640", "duplex": "(-)", "tone": "100", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": "Testada (GF49Kx, por PU3MIP)"}, {"id": "xlsx-72", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "", "frequency": "146.750", "duplex": "(-)", "tone": "-", "callsign": "PY3EDU", "status": "ativa", "updatedBy": "PU3CRI", "updatedAt": "19/07/2025", "obs": ""}, {"id": "xlsx-73", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "", "frequency": "146.790", "duplex": "(-)", "tone": "123", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "16/06/2023", "obs": "Informada por PU3VON"}, {"id": "xlsx-74", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Sem cidade", "grid": "", "frequency": "146.790", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "08/12/2022", "obs": "PU3VON"}, {"id": "xlsx-75", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "", "frequency": "147.300", "duplex": "(+)", "tone": "-", "callsign": "", "status": "inativa", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": "Informada como fora do ar em 24/03/2021 por André"}, {"id": "xlsx-76", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "", "frequency": "439.800", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "24/03/2021", "obs": "Informada por André"}, {"id": "xlsx-77", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Encruzilhada do Sul, RS", "grid": "", "frequency": "145.220", "duplex": "(-)", "tone": "123", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": ""}, {"id": "xlsx-78", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Caxias do Sul, RS", "grid": "", "frequency": "147.030", "duplex": "(+)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PU3CRI", "updatedAt": "19/07/2025", "obs": ""}, {"id": "xlsx-79", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Sem cidade", "grid": "", "frequency": "147.000", "duplex": "(+)", "tone": "123", "callsign": "PY3LAN", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "19/06/2023", "obs": "Adicionada e testada por PU3MIP"}, {"id": "xlsx-80", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Flores da Cunha, RS", "grid": "", "frequency": "439.600", "duplex": "", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/06/2021", "obs": "Informada por André"}, {"id": "xlsx-81", "type": "Repetidora", "country": "AR", "uf": "", "city": "San José de Metán", "grid": "FG74", "frequency": "145.465", "duplex": "(-)", "tone": "103.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/10/2021", "obs": "LU9OFE - Facundo"}, {"id": "xlsx-82", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "General Câmara, RS", "grid": "", "frequency": "145.135", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": ""}, {"id": "xlsx-83", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Flores da Cunha, RS", "grid": "", "frequency": "146.690", "duplex": "(-)", "tone": "100", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "03/01/2022", "obs": "Informada por André"}, {"id": "xlsx-84", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Guaíba, RS", "grid": "", "frequency": "145.240", "duplex": "(-)", "tone": "123", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": ""}, {"id": "xlsx-85", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Glorinha, RS", "grid": "", "frequency": "146.830", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": "Sugerida por Godoy"}, {"id": "xlsx-86", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Herval, RS", "grid": "", "frequency": "146.710", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "01/10/2020", "obs": "Atualizada por PY3CSA (Mantenedor: PU3PSH)"}, {"id": "xlsx-87", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Humaitá, RS", "grid": "", "frequency": "147.120", "duplex": "(+)", "tone": "123", "callsign": "PY3EL", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "17/09/2021", "obs": "Informada por PU3VHF"}, {"id": "xlsx-88", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Ibirubá, RS", "grid": "", "frequency": "145.060", "duplex": "(-)", "tone": "", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "02/07/2024", "obs": ""}, {"id": "xlsx-89", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Igrejinha, RS", "grid": "", "frequency": "146.610", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "PU3CRI", "updatedAt": "25/07/2025", "obs": "Retirado o subton, que não é exigido"}, {"id": "xlsx-90", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Lavras do Sul, RS", "grid": "", "frequency": "145.120", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": ""}, {"id": "xlsx-91", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Ijuí, RS", "grid": "", "frequency": "146.650", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": "Informada por PY3LK"}, {"id": "xlsx-92", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Lavras do Sul, RS", "grid": "", "frequency": "146.890", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "30/08/2021", "obs": "Informada por PY3BM"}, {"id": "xlsx-93", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Novo Hamburgo, RS", "grid": "", "frequency": "146.890", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": "20w, Antena 2x 5/8 PY3RNH"}, {"id": "xlsx-94", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Osório, RS", "grid": "", "frequency": "145.430", "duplex": "(-)", "tone": "123", "callsign": "PY3HJ", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": ""}, {"id": "xlsx-95", "type": "Repetidora", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "", "frequency": "146.760", "duplex": "", "tone": "DMR CC1", "callsign": "CX1AXX", "status": "outra", "updatedBy": "XLSX", "updatedAt": "15/02/2022", "obs": ""}, {"id": "xlsx-96", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Osório, RS", "grid": "", "frequency": "146.750", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": "Link com 145.250 em Santa Rosa do Sul, SC e 146.950 em Tubarão, SC."}, {"id": "xlsx-97", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Osório, RS", "grid": "", "frequency": "146.850", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "30/07/2024", "obs": "Informada por PU3RSL"}, {"id": "xlsx-98", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Osório, RS", "grid": "", "frequency": "147.000", "duplex": "(+)", "tone": "123", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "02/07/2021", "obs": "Link com 146.830 (Glorinha) - Informa Godoy, via PU3JMO"}, {"id": "xlsx-99", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Osório, RS", "grid": "", "frequency": "146.930", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": "Sugerida por Godoy"}, {"id": "xlsx-100", "type": "Repetidora", "country": "UY", "uf": "", "city": "Tranqueras, UY", "grid": "", "frequency": "146.850", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "27/07/2022", "obs": "PU3RIK"}, {"id": "xlsx-101", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Passo Fundo, RS", "grid": "", "frequency": "147.310", "duplex": "(+)", "tone": "123", "callsign": "", "status": "inativa", "updatedBy": "XLSX", "updatedAt": "28/08/2022", "obs": "Informada por PU3TMM; Testada por PU3MRH;"}, {"id": "xlsx-102", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Osório, RS", "grid": "", "frequency": "147.360", "duplex": "(+)", "tone": "123", "callsign": "PY3HD", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "30/07/2024", "obs": "Informada por PU3RSL"}, {"id": "xlsx-103", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Pelotas, RS", "grid": "", "frequency": "145.470", "duplex": "(-)", "tone": "100", "callsign": "PY3RCP", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": "Atualizada pelo mantenedor PY3CSA"}, {"id": "xlsx-104", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Porto Alegre, RS", "grid": "", "frequency": "147.210", "duplex": "(+)", "tone": "123", "callsign": "", "status": "inativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "LABRE"}, {"id": "xlsx-105", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Pelotas, RS", "grid": "GF38tf", "frequency": "439.500", "duplex": "(-)", "tone": "", "callsign": "PY3CPL", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": "Atualizada pelo mantenedor PY3CSA"}, {"id": "xlsx-106", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Porto Alegre, RS", "grid": "", "frequency": "224.220", "duplex": "\"+ 1600\"", "tone": "-", "callsign": "PY3VHF", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "08/07/2024", "obs": "Morro da Polícia"}, {"id": "xlsx-107", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Quaraí, RS", "grid": "", "frequency": "146.690", "duplex": "(-)", "tone": "-", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-108", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Porto Alegre, RS", "grid": "", "frequency": "439.100", "duplex": "(-) 5000", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "PU3CRI", "updatedAt": "25/07/2025", "obs": "Informada por PU3SBL"}, {"id": "xlsx-109", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Araranguá, SC", "grid": "", "frequency": "145.490", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "07/08/2020", "obs": ""}, {"id": "xlsx-110", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Blumenau, SC", "grid": "", "frequency": "146.390", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-111", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Blumenau, SC", "grid": "", "frequency": "147.390", "duplex": "(+)", "tone": "100.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD - Testada PU2RUD Grid GG65BG"}, {"id": "xlsx-112", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Correia Pinto, SC", "grid": "", "frequency": "146.750", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "17/05/2023", "obs": "Testado por PU3MIP"}, {"id": "xlsx-113", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Florianopolis, SC", "grid": "", "frequency": "146.870", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-114", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Florianópolis, SC", "grid": "", "frequency": "146.270", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "15/03/2021", "obs": "PY2AD - Testada Grid GG66RL"}, {"id": "xlsx-115", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Florianópolis, SC", "grid": "", "frequency": "439.100", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-116", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Itajai, SC", "grid": "", "frequency": "145.270", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD - Testada PU2RUD Grid GG65BG"}, {"id": "xlsx-117", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Itajai, SC", "grid": "", "frequency": "439.300", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-118", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Joinville, SC", "grid": "", "frequency": "147.000", "duplex": "(+)", "tone": "-", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-119", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Morro da Boa Vista, SC", "grid": "", "frequency": "147.210", "duplex": "(+)", "tone": "131.8", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-120", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Rancho Queimado, SC", "grid": "", "frequency": "147.360", "duplex": "(+)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-121", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "São Bento do Sul, SC", "grid": "", "frequency": "147.240", "duplex": "(+)", "tone": "110.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-122", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Tubarão, SC", "grid": "", "frequency": "145.490", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "30/09/2020", "obs": "Sugerida por PY3HVM"}, {"id": "xlsx-123", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Mirim Doce, SC", "grid": "", "frequency": "147.060", "duplex": "(+)", "tone": "136.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "19/06/2023", "obs": "Adicionada e testada por PU3MIP"}, {"id": "xlsx-124", "type": "Repetidora", "country": "BR", "uf": "SC", "city": "Rodeio, SC", "grid": "GG53HB", "frequency": "147.120", "duplex": "(+)", "tone": "100", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "19/06/2023", "obs": "Adicionada e testada por PU3MIP"}, {"id": "xlsx-125", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Altinópolis, SP", "grid": "", "frequency": "146.930", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-126", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Americana, SP", "grid": "", "frequency": "146.770", "duplex": "(-)", "tone": "74.4", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-127", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Americana, SP", "grid": "GG67IG", "frequency": "439.550", "duplex": "(-)", "tone": "74.4", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-128", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Amparo, SP", "grid": "", "frequency": "145.470", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-129", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Anchieta, SP", "grid": "", "frequency": "439.600", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-130", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Apiaí, SP", "grid": "", "frequency": "146.610", "duplex": "(-)", "tone": "91.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-131", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Araraquara, SP", "grid": "", "frequency": "146.690", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-132", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Araraquara, SP", "grid": "", "frequency": "439.200", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-133", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Araras, SP", "grid": "", "frequency": "439.275", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-134", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Barueri, SP", "grid": "", "frequency": "146.850", "duplex": "(-)", "tone": "103.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-135", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Bauru, SP", "grid": "", "frequency": "147.180", "duplex": "(+)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-136", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Bebedouro, SP", "grid": "", "frequency": "145.390", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-137", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Botucatu, SP", "grid": "GG57SC", "frequency": "145.450", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-138", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Botucatu, SP", "grid": "", "frequency": "439.300", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-139", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Bragança Paulista, SP", "grid": "", "frequency": "145.250", "duplex": "(-)", "tone": "74.4", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-140", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Cajati, SP", "grid": "", "frequency": "145.470", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada PU2RUD Grid GG65BG"}, {"id": "xlsx-141", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Campinas, SP", "grid": "", "frequency": "146.810", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-142", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Campinas, SP", "grid": "", "frequency": "146.870", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-143", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Campos do Jordão, SP", "grid": "", "frequency": "146.690", "duplex": "(-)", "tone": "79.7", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-144", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Campos do Jordão, SP", "grid": "GG77GB", "frequency": "146.890", "duplex": "(-)", "tone": "79.7", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-145", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Duartina, SP", "grid": "", "frequency": "146.770", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-146", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Espirito Santo do Pinhal, SP", "grid": "", "frequency": "145.490", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-147", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Fartura, SP", "grid": "", "frequency": "439.000", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-148", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Guarujá, SP", "grid": "", "frequency": "146.630", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-149", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Hortolandia, SP", "grid": "GG67JC", "frequency": "439.500", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-150", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Hortolandia, SP", "grid": "GG67JC", "frequency": "439.800", "duplex": "(-)", "tone": "79.7", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-151", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Indaiatuba, SP", "grid": "", "frequency": "147.060", "duplex": "(+)", "tone": "88.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-152", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Itapecerica da Serra, SP", "grid": "GG66NG", "frequency": "146.610", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "15/03/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-153", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Itatinga, SP", "grid": "", "frequency": "145.350", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-154", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Itu, SP", "grid": "", "frequency": "439.225", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-155", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Ituverava, SP", "grid": "", "frequency": "147.240", "duplex": "(+)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-156", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Jaboticabal, SP", "grid": "", "frequency": "145.430", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-157", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Jaboticabal, SP", "grid": "", "frequency": "439.050", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-158", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Jacareí, SP", "grid": "", "frequency": "145.490", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "15/03/2021", "obs": "PY2AD - Testada Grid GG66RL"}, {"id": "xlsx-159", "type": "Digital", "country": "BR", "uf": "SP", "city": "Joanópolis, SP", "grid": "GG67KI", "frequency": "145.310", "duplex": "(-)", "tone": "103.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-160", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Jundiaí, SP", "grid": "", "frequency": "147.330", "duplex": "(+)", "tone": "74.4", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-161", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Limeira, SP", "grid": "", "frequency": "146.950", "duplex": "(-)", "tone": "94.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-162", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Limeira, SP", "grid": "GG67HK", "frequency": "439.950", "duplex": "(-)", "tone": "94.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-163", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Mauá, SP", "grid": "GG66SI", "frequency": "147.000", "duplex": "(+)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG66RL"}, {"id": "xlsx-164", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Mogi das Cruzes, SP", "grid": "", "frequency": "145.490", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-165", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Mogi das Cruzes, SP", "grid": "", "frequency": "439.875", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-166", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Mogi Guaçu, SP", "grid": "", "frequency": "146.710", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-167", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Monte Alto, SP", "grid": "", "frequency": "146.790", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-168", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Paraibuna, SP", "grid": "GG67EO", "frequency": "145.450", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-169", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Paranapiacaba, SP", "grid": "", "frequency": "439.975", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-170", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Pico do Urubu, SP", "grid": "GG66VM", "frequency": "146.730", "duplex": "(-)", "tone": "141.3", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-171", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Piedade, SP", "grid": "", "frequency": "145.410", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-172", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Piracicaba, SP", "grid": "", "frequency": "146.630", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-173", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Pirangi, SP", "grid": "", "frequency": "145.470", "duplex": "(-)", "tone": "94.8", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-174", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Porto Feliz, SP", "grid": "GG66FS", "frequency": "147.090", "duplex": "(+)", "tone": "110.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-175", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Ribeirão Preto, SP", "grid": "", "frequency": "146.070", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-176", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Santa Rita Passa Quatro, SP", "grid": "", "frequency": "145.210", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-177", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Santa Rita Passa Quatro, SP", "grid": "", "frequency": "145.230", "duplex": "(-)", "tone": "74.4", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-178", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Santos, SP", "grid": "GG66UA", "frequency": "438.850", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-179", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Bernardo do Campo, SP", "grid": "", "frequency": "147.150", "duplex": "(+)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-180", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São José do Rio Pardo, SP", "grid": "", "frequency": "146.970", "duplex": "(-)", "tone": "91.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-181", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São José dos Campos, SP", "grid": "", "frequency": "146.890", "duplex": "(-)", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-182", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Manuel, SP", "grid": "", "frequency": "147.150", "duplex": "(+)", "tone": "88.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-183", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Paulo, SP", "grid": "", "frequency": "145.330", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-184", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Paulo, SP", "grid": "", "frequency": "147.150", "duplex": "(+)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-185", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Paulo, SP", "grid": "", "frequency": "439.200", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-186", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Paulo, SP", "grid": "", "frequency": "439.700", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-187", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "São Pedro, SP", "grid": "", "frequency": "146.730", "duplex": "(-)", "tone": "77.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-188", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra da Cantareira, SP", "grid": "", "frequency": "29.650", "duplex": "FM", "tone": "88.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": "Informada por PY3BM"}, {"id": "xlsx-189", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra da Cantareira, SP", "grid": "", "frequency": "147.030", "duplex": "(+)", "tone": "127.3", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-190", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra da Cantareira, SP", "grid": "GG66PO", "frequency": "147.270", "duplex": "(+)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-191", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra da Cantareira, SP", "grid": "GG66PO", "frequency": "439.050", "duplex": "(-)", "tone": "67.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-192", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra da Cantareira, SP", "grid": "", "frequency": "439.650", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-193", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra de São Francisco, SP", "grid": "", "frequency": "147.030", "duplex": "(+)", "tone": "123.0", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-194", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra do Japi, SP", "grid": "", "frequency": "439.750", "duplex": "(-)", "tone": "71.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-195", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra Negra, SP", "grid": "GG67PJ", "frequency": "146.910", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-196", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Serra Negra, SP", "grid": "", "frequency": "439.900", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD - Testada Grid GG67RE"}, {"id": "xlsx-197", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Sorocaba, SP", "grid": "GG66GL", "frequency": "439.450", "duplex": "(-)", "tone": "123.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-198", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Taubaté, SP", "grid": "GG76FX", "frequency": "146.770", "duplex": "(-)", "tone": "71.9", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-199", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Valinhos, SP", "grid": "GG67LA", "frequency": "146.830", "duplex": "(-)", "tone": "82.5", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "25/08/2021", "obs": "PY2AD"}, {"id": "xlsx-200", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Viradouro, SP", "grid": "", "frequency": "145.270", "duplex": "(-)", "tone": "91.5", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-201", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Votorantim, SP", "grid": "GG66GL", "frequency": "147.030", "duplex": "(+)", "tone": "74.4", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-202", "type": "Repetidora", "country": "BR", "uf": "SP", "city": "Votuporanga, SP", "grid": "", "frequency": "146.690", "duplex": "(-)", "tone": "100.0", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-203", "type": "Repetidora", "country": "UY", "uf": "", "city": "Rivera, UY", "grid": "", "frequency": "147.060", "duplex": "(+)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "08/12/2022", "obs": "PY3ON via PU3RAV"}, {"id": "xlsx-204", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Roca Sales, RS", "grid": "", "frequency": "147.090", "duplex": "(+)", "tone": "123", "callsign": "", "status": "outra", "updatedBy": "PY3RI", "updatedAt": "28/08/2022", "obs": "Sugerida por PU3PPK - Jociel"}, {"id": "xlsx-205", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Roque Gonzales, RS", "grid": "", "frequency": "145.250", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "17/09/2021", "obs": ""}, {"id": "xlsx-206", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Rosário do Sul, RS", "grid": "", "frequency": "145.060", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": ""}, {"id": "xlsx-207", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santa Cruz, RS", "grid": "", "frequency": "145.290", "duplex": "(-)", "tone": "-", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "23/09/2021", "obs": "Sugerida por PU3VON - Carlos"}, {"id": "xlsx-208", "type": "Echolink", "country": "BR", "uf": "RS", "city": "Santa Maria, RS", "grid": "", "frequency": "145.060", "duplex": "", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "01/10/2021", "obs": "Informada por PU3RAV"}, {"id": "xlsx-209", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Porto Lucena, RS", "grid": "", "frequency": "147.060", "duplex": "(+)", "tone": "88.5", "callsign": "PY3PLV", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "17/09/2021", "obs": ""}, {"id": "xlsx-210", "type": "Repetidora", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "", "frequency": "147.240", "duplex": "", "tone": "82.5", "callsign": "CX2AXX", "status": "outra", "updatedBy": "XLSX", "updatedAt": "15/02/2022", "obs": ""}, {"id": "xlsx-211", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Rio Grande, RS", "grid": "", "frequency": "146.710", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "08/12/2022", "obs": "PY3BL"}, {"id": "xlsx-212", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santa Maria, RS", "grid": "", "frequency": "145.370", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "23/09/2021", "obs": "Informada por PY3PDG"}, {"id": "xlsx-213", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santa Rosa, RS", "grid": "", "frequency": "145.410", "duplex": "(-)", "tone": "123", "callsign": "PY3SRV", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "03/07/2024", "obs": "Informada por PU3VHF. Link com EchoLink"}, {"id": "xlsx-214", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santana do Livramento, RS", "grid": "", "frequency": "146.820", "duplex": "(-)", "tone": "-", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "", "obs": ""}, {"id": "xlsx-215", "type": "Repetidora", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "", "frequency": "432.700", "duplex": "\"+5000\"", "tone": "82.5", "callsign": "CX6AXX", "status": "outra", "updatedBy": "XLSX", "updatedAt": "15/02/2022", "obs": ""}, {"id": "xlsx-216", "type": "Repetidora", "country": "UY", "uf": "", "city": "Montevideo, UY", "grid": "", "frequency": "432.900", "duplex": "\"+5000\"", "tone": "82.5", "callsign": "CX5AXX", "status": "outra", "updatedBy": "XLSX", "updatedAt": "15/02/2022", "obs": ""}, {"id": "xlsx-217", "type": "Repetidora", "country": "BR", "uf": "", "city": "???", "grid": "", "frequency": "439.375", "duplex": "(-)", "tone": "74.4", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "27/08/2021", "obs": "PY2AD"}, {"id": "xlsx-218", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santa Rosa, RS", "grid": "", "frequency": "147.240", "duplex": "DSTAR", "tone": "Ref018", "callsign": "PY3SRD", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "17/09/2021", "obs": "Informada por PU3VHF"}, {"id": "xlsx-219", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santa Rosa, RS", "grid": "", "frequency": "439.850", "duplex": "", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "17/09/2021", "obs": "Informada por PU3VHF"}, {"id": "xlsx-220", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "São Jerônimo, RS", "grid": "", "frequency": "145.090", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": ""}, {"id": "xlsx-221", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "São Leopoldo, RS", "grid": "", "frequency": "145.165", "duplex": "simplex", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "31/01/2020", "obs": "PU3BDJ, Echolink Rede Pampa, informado por PU3VFO"}, {"id": "xlsx-222", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Sapucaia, RS", "grid": "", "frequency": "145.230", "duplex": "(-)", "tone": "123", "callsign": "", "status": "inativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": "Sugerida por Godoy"}, {"id": "xlsx-223", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Três Coroas, RS", "grid": "", "frequency": "145.120", "duplex": "(-)", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "05/10/2020", "obs": ""}, {"id": "xlsx-224", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Viamão, RS", "grid": "", "frequency": "145.030", "duplex": "simplex", "tone": "", "callsign": "", "status": "outra", "updatedBy": "XLSX", "updatedAt": "31/01/2020", "obs": "Echolink Rede Pampa, informado por PU3VFO"}, {"id": "xlsx-225", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santo Antônio da Patrulha, RS", "grid": "", "frequency": "146.710", "duplex": "(-)", "tone": "123", "callsign": "", "status": "ativa", "updatedBy": "PY3ACV", "updatedAt": "28/06/2024", "obs": ""}, {"id": "xlsx-226", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Santo Augusto, RS", "grid": "", "frequency": "147.360", "duplex": "(+)", "tone": "", "callsign": "LINK 145.410 (SANTA ROSA)", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "17/09/2021", "obs": "Informada por PU3VHF"}, {"id": "xlsx-227", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Vila Nova do Sul, RS", "grid": "", "frequency": "146.850", "duplex": "(-)", "tone": "-", "callsign": "", "status": "ativa", "updatedBy": "XLSX", "updatedAt": "23/09/2021", "obs": "Informada por PY3PDG"}, {"id": "xlsx-228", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Marau, RS", "grid": "GG31vn", "frequency": "145.270", "duplex": "(-)", "tone": "123", "callsign": "PY3ATP", "status": "ativa", "updatedBy": "PY3RI", "updatedAt": "22/03/2026", "obs": "Informada por PU3STP"}, {"id": "xlsx-229", "type": "Repetidora", "country": "BR", "uf": "RS", "city": "Passo Fundo, RS", "grid": "GG31sr", "frequency": "146.990", "duplex": "(-)", "tone": "", "callsign": "PY3GPR", "status": "ativa", "updatedBy": "PY3RI", "updatedAt": "22/03/2026", "obs": "Informada por PU3STP"}];
+
+    // Estado da aplicação
+    let repeaters = [];
+    let logs = [];
+    let currentFilter = 'todas';
+    let currentStateFilter = 'todos';
+    let confirmCallback = null;
+
+    // Elementos DOM
+    const operatorInput = document.getElementById('operatorCallsign');
+    const operatorBadge = document.getElementById('operatorBadge');
+    const toggleFormBtn = document.getElementById('toggleFormBtn');
+    const toggleFormLabel = document.getElementById('toggleFormLabel');
+    const repeaterForm = document.getElementById('repeaterForm');
+    const repeatersList = document.getElementById('repeatersList');
+    const emptyState = document.getElementById('emptyState');
+    const logList = document.getElementById('logList');
+    const emptyLogState = document.getElementById('emptyLogState');
+    const searchInput = document.getElementById('searchInput');
+    const stateFilter = document.getElementById('stateFilter');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const clearLogsBtn = document.getElementById('clearLogsBtn');
+    const restoreSheetBtn = document.getElementById('restoreSheetBtn');
+    const filteredCountBadge = document.getElementById('filteredCountBadge');
+
+    const statTotal = document.getElementById('statTotal');
+    const statActive = document.getElementById('statActive');
+    const statInactive = document.getElementById('statInactive');
+    const statOther = document.getElementById('statOther');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmMessage = document.getElementById('confirmMessage');
+    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+    const confirmOkBtn = document.getElementById('confirmOkBtn');
+
+    function formatNow() {
+      const now = new Date();
+      return `${now.toLocaleDateString('pt-BR')} ${now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/40 text-rose-200',
+        warning: 'bg-amber-950/95 border-amber-500/40 text-amber-200',
+        info: 'bg-slate-900/95 border-sky-500/40 text-sky-200'
+      };
+      toast.className = `pointer-events-auto border rounded-xl px-4 py-3 text-sm font-medium shadow-xl transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      confirmTitle.textContent = title;
+      confirmMessage.textContent = message;
+      confirmCallback = onConfirm;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    confirmCancelBtn.addEventListener('click', closeConfirmModal);
+    confirmOkBtn.addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    function getOperatorOrWarn() {
+      const value = operatorInput.value.trim().toUpperCase();
+      if (!value) {
+        showToast('Informe seu indicativo no topo antes de registrar alterações.', 'warning');
+        operatorInput.focus();
+        operatorInput.classList.add('ring-2', 'ring-amber-400', 'border-amber-400');
+        setTimeout(() => operatorInput.classList.remove('ring-2', 'ring-amber-400', 'border-amber-400'), 1800);
+        return null;
+      }
+      return value;
+    }
+
+    function updateOperatorBadge() {
+      const value = operatorInput.value.trim().toUpperCase();
+      if (value) {
+        operatorBadge.textContent = `Logado: ${value}`;
+        operatorBadge.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap';
+      } else {
+        operatorBadge.textContent = 'Não identificado';
+        operatorBadge.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap';
+      }
+      try { localStorage.setItem(STORAGE_KEYS.OPERATOR, value); } catch (e) {}
+    }
+
+    function loadData() {
+      try {
+        const savedRepeaters = localStorage.getItem(STORAGE_KEYS.REPEATERS);
+        const savedLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
+        const savedOperator = localStorage.getItem(STORAGE_KEYS.OPERATOR);
+
+        repeaters = savedRepeaters ? JSON.parse(savedRepeaters) : [...DEFAULT_REPEATERS];
+        logs = savedLogs ? JSON.parse(savedLogs) : [
+          {
+            id: 'log-init',
+            action: 'cadastro',
+            repeater: 'Lista Inicial',
+            operator: 'SISTEMA',
+            details: `${repeaters.length} repetidoras pré-carregadas.`,
+            timestamp: formatNow()
+          }
+        ];
+        if (savedOperator) operatorInput.value = savedOperator;
+        updateOperatorBadge();
+      } catch (e) {
+        repeaters = [...DEFAULT_REPEATERS];
+        logs = [];
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.REPEATERS, JSON.stringify(repeaters));
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs));
+      } catch (e) {
+        showToast('Erro ao salvar dados no navegador.', 'error');
+      }
+    }
+
+    function addLog(action, repeaterLabel, operator, details) {
+      logs.unshift({
+        id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        action,
+        repeater: repeaterLabel,
+        operator,
+        details,
+        timestamp: formatNow()
+      });
+    }
+
+    function renderStats() {
+      statTotal.textContent = repeaters.length;
+      statActive.textContent = repeaters.filter(r => r.status === 'ativa').length;
+      statInactive.textContent = repeaters.filter(r => r.status === 'inativa').length;
+      statOther.textContent = repeaters.filter(r => r.status === 'outra').length;
+    }
+
+    function getStatusMeta(status) {
+      if (status === 'ativa') {
+        return { label: 'Ativa', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', dot: 'bg-emerald-400', border: 'border-emerald-500/25' };
+      }
+      if (status === 'inativa') {
+        return { label: 'Inativa', badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30', dot: 'bg-rose-400', border: 'border-rose-500/25' };
+      }
+      return { label: 'Outra', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30', dot: 'bg-amber-400', border: 'border-amber-500/25' };
+    }
+
+    function getTypeBadgeColor(type) {
+      const t = (type || '').toLowerCase();
+      if (t === 'beacon') return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+      if (t === 'aprs') return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+      return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+    }
+
+    function renderRepeaters() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = repeaters.filter(rep => {
+        const matchesStatus = currentFilter === 'todas' || rep.status === currentFilter;
+        const matchesState =
+          currentStateFilter === 'todos' ||
+          (currentStateFilter === 'INT' ? rep.country !== 'BR' : rep.country === 'BR' && rep.uf === currentStateFilter);
+
+        const matchesQuery =
+          !query ||
+          (rep.city && rep.city.toLowerCase().includes(query)) ||
+          (rep.frequency && rep.frequency.toLowerCase().includes(query)) ||
+          (rep.callsign && rep.callsign.toLowerCase().includes(query)) ||
+          (rep.grid && rep.grid.toLowerCase().includes(query)) ||
+          (rep.obs && rep.obs.toLowerCase().includes(query)) ||
+          (rep.uf && rep.uf.toLowerCase().includes(query));
+
+        return matchesStatus && matchesState && matchesQuery;
+      });
+
+      filteredCountBadge.textContent = filtered.length;
+      repeatersList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(rep => {
+        const st = getStatusMeta(rep.status);
+        const locationLabel = rep.country === 'BR' ? rep.city : `${rep.city} (${rep.country})`;
+
+        const card = document.createElement('article');
+        card.className = `bg-radio-card border rounded-2xl p-4 flex flex-col justify-between gap-3 transition hover:border-slate-500 ${st.border}`;
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${getTypeBadgeColor(rep.type)}">${escapeHtml(rep.type)}</span>
+                  <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(rep.country === 'BR' ? rep.uf : rep.country)}</span>
+                  ${rep.callsign ? `<span class="text-xs font-mono font-bold text-white">${escapeHtml(rep.callsign)}</span>` : ''}
+                </div>
+                <h3 class="text-sm font-semibold text-white truncate" title="${escapeHtml(locationLabel)}">${escapeHtml(locationLabel)}</h3>
+              </div>
+
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${st.badge}">
+                <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                ${st.label}
+              </span>
+            </div>
+
+            <div class="bg-radio-bg border border-radio-border rounded-xl p-2.5 grid grid-cols-3 gap-2 text-center">
+              <div>
+                <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-semibold">Freq (MHz)</span>
+                <span class="text-xs font-mono font-bold text-sky-300">${escapeHtml(rep.frequency)}</span>
+              </div>
+              <div>
+                <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-semibold">Duplex</span>
+                <span class="text-xs font-mono text-slate-200">${escapeHtml(rep.duplex || '—')}</span>
+              </div>
+              <div>
+                <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-semibold">Subtom</span>
+                <span class="text-xs font-mono text-slate-200">${escapeHtml(rep.tone || '—')}</span>
+              </div>
+            </div>
+
+            ${(rep.grid || rep.obs) ? `
+              <div class="space-y-1 text-[11px] text-slate-300">
+                ${rep.grid ? `<div><span class="text-slate-500">Grid:</span> <span class="font-mono text-sky-200">${escapeHtml(rep.grid)}</span></div>` : ''}
+                ${rep.obs ? `<p class="text-slate-400 leading-snug line-clamp-2" title="${escapeHtml(rep.obs)}">${escapeHtml(rep.obs)}</p>` : ''}
+              </div>
+            ` : ''}
+
+            <div class="text-[10px] text-slate-400 flex items-center justify-between gap-2 pt-0.5">
+              <span>Verif. por: <strong class="font-mono text-slate-200">${escapeHtml(rep.updatedBy || '—')}</strong></span>
+              <span class="font-mono text-slate-500">${escapeHtml(rep.updatedAt || 'Sem data')}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 pt-2 border-t border-radio-border/70">
+            <button
+              type="button"
+              onclick="setRepeaterStatus('${rep.id}', 'ativa')"
+              class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition border ${
+                rep.status === 'ativa'
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                  : 'bg-radio-bg text-emerald-300 border-slate-700 hover:border-emerald-500/50'
+              }"
+            >Ativa</button>
+            <button
+              type="button"
+              onclick="setRepeaterStatus('${rep.id}', 'inativa')"
+              class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition border ${
+                rep.status === 'inativa'
+                  ? 'bg-rose-500 text-white border-rose-400'
+                  : 'bg-radio-bg text-rose-300 border-slate-700 hover:border-rose-500/50'
+              }"
+            >Inativa</button>
+            <button
+              type="button"
+              onclick="setRepeaterStatus('${rep.id}', 'outra')"
+              class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition border ${
+                rep.status === 'outra'
+                  ? 'bg-amber-400 text-slate-950 border-amber-300'
+                  : 'bg-radio-bg text-amber-300 border-slate-700 hover:border-amber-500/50'
+              }"
+            >Outra</button>
+            <button
+              type="button"
+              onclick="requestRemoveRepeater('${rep.id}')"
+              title="Remover estação"
+              class="p-1.5 rounded-lg text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 transition shrink-0"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+        repeatersList.appendChild(card);
+      });
+    }
+
+    function renderLogs() {
+      logList.innerHTML = '';
+      if (logs.length === 0) {
+        emptyLogState.classList.remove('hidden');
+        return;
+      }
+      emptyLogState.classList.add('hidden');
+
+      const actionMeta = {
+        cadastro: { label: 'Cadastro', color: 'text-sky-400 bg-sky-500/15 border-sky-500/30' },
+        ativa: { label: 'Ativa', color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' },
+        inativa: { label: 'Inativa', color: 'text-rose-400 bg-rose-500/15 border-rose-500/30' },
+        outra: { label: 'Outra', color: 'text-amber-400 bg-amber-500/15 border-amber-500/30' },
+        remocao: { label: 'Remoção', color: 'text-rose-300 bg-rose-950/60 border-rose-500/30' }
+      };
+
+      logs.forEach(entry => {
+        const meta = actionMeta[entry.action] || actionMeta.cadastro;
+        const item = document.createElement('div');
+        item.className = 'bg-radio-card border border-radio-border rounded-xl p-3 space-y-1.5';
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${meta.color}">${meta.label}</span>
+            <span class="text-[10px] font-mono text-slate-500">${escapeHtml(entry.timestamp)}</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            <strong class="font-mono text-white">${escapeHtml(entry.repeater)}</strong> — ${escapeHtml(entry.details)}
+          </p>
+          <p class="text-[11px] text-slate-400">
+            Operador: <strong class="font-mono text-sky-300">${escapeHtml(entry.operator)}</strong>
+          </p>
+        `;
+        logList.appendChild(item);
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderRepeaters();
+      renderLogs();
+    }
+
+    toggleFormBtn.addEventListener('click', () => {
+      const isHidden = repeaterForm.classList.contains('hidden');
+      repeaterForm.classList.toggle('hidden', !isHidden);
+      toggleFormLabel.textContent = isHidden ? 'Ocultar' : 'Mostrar';
+    });
+
+    repeaterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const operator = getOperatorOrWarn();
+      if (!operator) return;
+
+      const newRep = {
+        id: 'rep-' + Date.now(),
+        type: document.getElementById('repType').value,
+        country: document.getElementById('repCountry').value.trim().toUpperCase() || 'BR',
+        uf: document.getElementById('repUf').value.trim().toUpperCase(),
+        city: document.getElementById('repCity').value.trim(),
+        frequency: document.getElementById('repFreq').value.trim(),
+        duplex: document.getElementById('repDuplex').value.trim(),
+        tone: document.getElementById('repTone').value.trim(),
+        callsign: document.getElementById('repCallsign').value.trim().toUpperCase(),
+        grid: document.getElementById('repGrid').value.trim().toUpperCase(),
+        status: document.getElementById('repStatus').value,
+        updatedBy: operator,
+        updatedAt: formatNow(),
+        obs: document.getElementById('repObs').value.trim()
+      };
+
+      repeaters.unshift(newRep);
+      const label = `${newRep.callsign || newRep.city} (${newRep.frequency})`;
+      addLog('cadastro', label, operator, `Cadastrada como ${newRep.status}`);
+      saveData();
+      renderAll();
+      repeaterForm.reset();
+      document.getElementById('repCountry').value = 'BR';
+      showToast(`Estação ${newRep.frequency} cadastrada!`, 'success');
+    });
+
+    window.setRepeaterStatus = function(id, newStatus) {
+      const operator = getOperatorOrWarn();
+      if (!operator) return;
+
+      const rep = repeaters.find(r => r.id === id);
+      if (!rep || rep.status === newStatus) return;
+
+      rep.status = newStatus;
+      rep.updatedBy = operator;
+      rep.updatedAt = formatNow();
+
+      const label = `${rep.callsign || rep.city} (${rep.frequency})`;
+      const statusText = newStatus === 'ativa' ? 'Ativa' : newStatus === 'inativa' ? 'Inativa' : 'Outra';
+      addLog(newStatus, label, operator, `Status alterado para ${statusText}`);
+      saveData();
+      renderAll();
+      showToast(`${rep.frequency} marcada como ${statusText}.`, 'info');
+    };
+
+    window.requestRemoveRepeater = function(id) {
+      const operator = getOperatorOrWarn();
+      if (!operator) return;
+
+      const rep = repeaters.find(r => r.id === id);
+      if (!rep) return;
+
+      const label = `${rep.callsign || rep.city} (${rep.frequency})`;
+      openConfirmModal(
+        `Remover ${rep.frequency}?`,
+        `Deseja remover "${rep.city}"? A ação será registrada no histórico com seu indicativo (${operator}).`,
+        () => {
+          repeaters = repeaters.filter(r => r.id !== id);
+          addLog('remocao', label, operator, 'Removida da lista');
+          saveData();
+          renderAll();
+          showToast('Estação removida.', 'success');
+        }
+      );
+    };
+
+    restoreSheetBtn.addEventListener('click', () => {
+      openConfirmModal(
+        'Restaurar lista padrão?',
+        'Isso substituirá a lista atual pelas 229 estações sem duplicatas do arquivo Repetidoras ativas.xlsx.',
+        () => {
+          repeaters = [...DEFAULT_REPEATERS];
+          const operator = operatorInput.value.trim().toUpperCase() || 'SISTEMA';
+          addLog('cadastro', 'Lista Padrão', operator, `Lista restaurada (${repeaters.length} estações).`);
+          saveData();
+          renderAll();
+          showToast('Lista padrão restaurada!', 'success');
+        }
+      );
+    });
+
+    clearLogsBtn.addEventListener('click', () => {
+      if (logs.length === 0) return;
+      openConfirmModal('Limpar histórico?', 'Todos os registros do log serão apagados.', () => {
+        logs = [];
+        saveData();
+        renderLogs();
+        showToast('Histórico limpo.', 'info');
+      });
+    });
+
+    operatorInput.addEventListener('input', updateOperatorBadge);
+    searchInput.addEventListener('input', renderRepeaters);
+    stateFilter.addEventListener('change', () => {
+      currentStateFilter = stateFilter.value;
+      renderRepeaters();
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.className = b.dataset.filter === currentFilter
+            ? 'filter-btn flex-1 px-2 py-1.5 text-xs font-semibold rounded-lg transition bg-sky-500 text-slate-950'
+            : 'filter-btn flex-1 px-2 py-1.5 text-xs font-semibold rounded-lg transition text-slate-300 hover:text-white';
+        });
+        renderRepeaters();
+      });
+    });
+
+    loadData();
+    renderAll();
+    loadWeather();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
